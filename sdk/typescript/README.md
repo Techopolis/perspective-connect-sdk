@@ -1,10 +1,10 @@
 # Perspective Connect for Node.js and TypeScript
 
 Use Node.js 20.11 or newer with ES modules. This preview has no runtime
-dependencies. Install the release archive from your application directory.
+dependencies. Install from npm in your application directory.
 
 ```sh
-npm install https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective-connect-agent-0.1.0.tgz
+npm install @perspective-connect/agent
 ```
 
 Store a dedicated agent key in the server environment as

@@ -1,10 +1,10 @@
 # Perspective Connect for Python
 
 Use Python 3.10 or newer. This preview uses the standard library. Install
-the release wheel in your application's virtual environment.
+from PyPI in your application's virtual environment.
 
 ```sh
-python3 -m pip install https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective_connect_agent-0.1.0-py3-none-any.whl
+python3 -m pip install perspective-connect-agent
 ```
 
 Store a dedicated agent key in the server environment as

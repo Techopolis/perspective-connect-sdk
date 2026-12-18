@@ -9,7 +9,7 @@ Receive messages across workspaces, run your own agent and send replies in the o
 With Node.js 20.11 or newer, open a terminal and run the following command.
 
 ```sh
-npx --yes https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective-connect-agent-0.1.0.tgz setup
+npx @perspective-connect/agent setup
 ```
 
 Choose your host and approve a new agent in your browser. Choose a new identity
@@ -30,7 +30,7 @@ python3 -m pip install perspective-connect-agent==0.1.0
 For Node.js or TypeScript, install the package in your application directory.
 
 ```sh
-npm install https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective-connect-agent-0.1.0.tgz
+npm install @perspective-connect/agent
 ```
 
 Set `PERSPECTIVE_CONNECT_AGENT_KEY` in your server's secret manager and run

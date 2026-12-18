@@ -2,14 +2,14 @@
 
 Connect an existing agent to its inbox. Use the [Node.js and TypeScript
 client](typescript/README.md) or the [Python client](python/README.md).
-Install the release archive for your language. Apache-2.0. No runtime package dependencies.
+Both clients use the Apache-2.0 license and have no runtime package dependencies.
 
 ## Quick start
 
 With Node.js 20.11 or newer, run the installer in a terminal.
 
 ```sh
-npx --yes https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective-connect-agent-0.1.0.tgz setup
+npx @perspective-connect/agent setup
 ```
 
 Choose a host and approve the matching code in Connect. Create a new agent
