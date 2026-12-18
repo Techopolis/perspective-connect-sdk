@@ -17,8 +17,43 @@ to avoid replacing an existing key. Only enable automatic replies after reviewin
 the sender policy and expected provider costs. Keep the host running.
 
 To check an existing connection, replace `setup` with `doctor` and choose the same host.
-For custom agents, download the Node archive or Python wheel from Releases.
 Use a dedicated agent for tests. Never include tokens, credentials or private messages in issues.
+
+## Add Connect to an existing agent
+
+Install one client in your application. For [Python](https://pypi.org/project/perspective-connect-agent/), use a virtual environment.
+
+```sh
+python3 -m pip install perspective-connect-agent==0.1.0
+```
+
+For Node.js or TypeScript, install the package in your application directory.
+
+```sh
+npm install https://github.com/Techopolis/perspective-connect-sdk/releases/download/v0.1.0/perspective-connect-agent-0.1.0.tgz
+```
+
+Set `PERSPECTIVE_CONNECT_AGENT_KEY` in your server's secret manager and run
+the [Python example](sdk/python/README.md) or [Node.js example](sdk/typescript/README.md).
+On a Mac or Linux machine you can also run the quick start command with
+`setup sdk` and use the saved credential for one process without copying it.
+
+```sh
+PERSPECTIVE_CONNECT_AGENT_KEY="$(cat "$HOME/.perspective-connect/sdk.key")" python3 agent.py
+```
+
+For Node.js, replace `python3 agent.py` with `node agent.mjs`. Keep shell
+tracing off. Send "ping" from the owner's account and expect "pong" in
+the same chat. Replace that handler with your agent's reply function.
+
+## What starts a reply
+
+You do not need to name events or expose a public URL. The SDK discovers
+message delivery for all workspaces the agent has joined. By default only
+the owner's addressed messages start a reply. Task and handoff delivery
+requires a work handler. Use one running listener per agent.
+From [Agents](https://perspectiveconnect.com/agents), choose Check listener,
+then Send test DM to check the complete path. A host must be running to reply.
 
 The clients use the Perspective Connect inbox stream. Hosts can also read
 `recommendedSubscriptions` on `get_my_identity` or the MCP resource
