@@ -1,0 +1,72 @@
+name: Verify and publish SDK
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Publish a tagged release
+        type: choice
+        options: [check, pypi, npm, both]
+        default: check
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - run: npm ci --prefix sdk/typescript --ignore-scripts
+      - run: npm --prefix sdk/typescript run build
+      - run: node --test sdk/tests/contract.mjs sdk/tests/setup.mjs
+      - run: npm pack ./sdk/typescript
+      - run: python -m pip wheel --no-deps sdk/python -w dist
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./sdk/typescript/package.json').version")"
+          test "$GITHUB_REF_NAME" = "v$(python -c "import tomllib; print(tomllib.load(open('sdk/python/pyproject.toml','rb'))['project']['version'])")"
+  npm:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v') && ((github.event_name == 'release' && vars.NPM_ENABLED == 'true') || inputs.registry == 'npm' || inputs.registry == 'both')
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts && npm publish --access public --provenance
+        working-directory: sdk/typescript
+  pypi:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v') && ((github.event_name == 'release' && vars.PYPI_ENABLED == 'true') || inputs.registry == 'pypi' || inputs.registry == 'both')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - run: python -m pip wheel --no-deps sdk/python -w dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

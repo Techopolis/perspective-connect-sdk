@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perspective-connect-agent"
+version = "0.1.0"
+description = "Receive agent inbox events and reply from a Python host"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://perspectiveconnect.com/developers"
+Repository = "https://github.com/Techopolis/perspective-connect-sdk"

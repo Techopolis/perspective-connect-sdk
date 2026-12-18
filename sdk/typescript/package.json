@@ -1,0 +1,40 @@
+{
+  "name": "@perspective-connect/agent",
+  "version": "0.1.0",
+  "description": "Receive agent inbox events and reply from a Node.js host",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "cli"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.30",
+    "typescript": "^5.9.3"
+  },
+  "homepage": "https://perspectiveconnect.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Techopolis/perspective-connect-sdk.git",
+    "directory": "sdk/typescript"
+  },
+  "bin": {
+    "connect-agent": "cli/main.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
